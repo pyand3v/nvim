@@ -93,6 +93,15 @@ return {
             },
             extensions = {
                 themes = {
+                    -- Hide Vim's builtin schemes and the ~380 base16-* schemes that
+                    -- base16-nvim ships (it's only installed as the engine for the
+                    -- Noctalia wallpaper palette, lua/matugen.lua).
+                    ignore = vim.list_extend(
+                        vim.deepcopy(require("themes.config").builtin_schemes),
+                        vim.tbl_filter(function(name)
+                            return name:match("^base16%-") ~= nil
+                        end, vim.fn.getcompletion("", "color", true))
+                    ),
                     layout_config = {
                         horizontal = {
                             width = 0.8,
@@ -112,8 +121,11 @@ return {
                         keywords = { "dark", "night", "black" },
                     },
 
+                    -- Off: persisting rewrites lua/config/theme.lua with a single
+                    -- "colorscheme X" line, which replaces the wallpaper theme.
+                    -- Picks last for the session; the wallpaper palette is the default.
                     persist = {
-                        enabled = true,
+                        enabled = false,
                         path = vim.fn.stdpath("config") .. "/lua/config/theme.lua",
                     },
                     mappings = {
