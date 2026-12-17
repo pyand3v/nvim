@@ -93,15 +93,6 @@ return {
             },
             extensions = {
                 themes = {
-                    -- Hide Vim's builtin schemes and the ~380 base16-* schemes that
-                    -- base16-nvim ships (it's only installed as the engine for the
-                    -- Noctalia wallpaper palette, lua/matugen.lua).
-                    ignore = vim.list_extend(
-                        vim.deepcopy(require("themes.config").builtin_schemes),
-                        vim.tbl_filter(function(name)
-                            return name:match("^base16%-") ~= nil
-                        end, vim.fn.getcompletion("", "color", true))
-                    ),
                     layout_config = {
                         horizontal = {
                             width = 0.8,
