@@ -1,5 +1,12 @@
 return {
     {
+        -- Base16 engine used by the Noctalia-generated lua/matugen.lua (wallpaper palette).
+        -- Loaded from lua/config/theme.lua; keep this spec so Noctalia's hook doesn't add another.
+        "RRethy/base16-nvim",
+        lazy = false,
+        priority = 1000,
+    },
+    {
         "0xstepit/flow.nvim",
         lazy = false,
         priority = 1000,
