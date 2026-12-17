@@ -5,10 +5,22 @@
 -- titles the normal text colour, so every theme looks the same way.
 
 local transparent_groups = {
-    "Normal", "NormalNC", "NormalFloat", "Float", "EndOfBuffer",
-    "LineNr", "LineNrAbove", "LineNrBelow", "CursorLineNr",
-    "SignColumn", "FoldColumn", "WinSeparator", "VertSplit",
-    "FloatBorder", "FloatTitle", "FloatFooter",
+    "Normal",
+    "NormalNC",
+    "NormalFloat",
+    "Float",
+    "EndOfBuffer",
+    "LineNr",
+    "LineNrAbove",
+    "LineNrBelow",
+    "CursorLineNr",
+    "SignColumn",
+    "FoldColumn",
+    "WinSeparator",
+    "VertSplit",
+    "FloatBorder",
+    "FloatTitle",
+    "FloatFooter",
 }
 
 -- Telescope groups that should keep their background (the highlighted row).

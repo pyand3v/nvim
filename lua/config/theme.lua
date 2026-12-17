@@ -8,6 +8,9 @@ local function fire_colorscheme()
     vim.api.nvim_exec_autocmds("ColorScheme", { pattern = "matugen" })
 end
 
+-- The SIGUSR1 handler is installed once; this module is only loaded once per session.
+local transparency_signal
+
 local function load_matugen()
     local ok, matugen = pcall(require, "matugen")
     if not ok or type(matugen) ~= "table" then
@@ -20,10 +23,9 @@ local function load_matugen()
 
     -- matugen.lua reloads its palette on SIGUSR1 (sent by Noctalia on wallpaper change);
     -- re-apply transparency right after it.
-    if not _G.__matugen_transparency_signal then
-        local sig = vim.uv.new_signal()
-        _G.__matugen_transparency_signal = sig
-        sig:start("sigusr1", function()
+    if not transparency_signal then
+        transparency_signal = vim.uv.new_signal()
+        transparency_signal:start("sigusr1", function()
             vim.defer_fn(function()
                 if vim.g.colors_name == "matugen" then
                     fire_colorscheme()
