@@ -61,15 +61,18 @@ end
 -- Noctalia sends SIGUSR1 when the wallpaper changes. Repaint only while the
 -- toggle is on and the wallpaper theme is the active one, so a theme picked
 -- with <leader>th holds for the session.
-local signal = vim.uv.new_signal()
-signal:start(
-    "sigusr1",
-    vim.schedule_wrap(function()
-        if enabled and vim.g.colors_name == "matugen" then
-            apply_matugen()
-        end
-    end)
-)
+-- Windows has no SIGUSR1 (and no Noctalia), so the handler is Unix-only.
+if vim.fn.has("win32") == 0 then
+    local signal = vim.uv.new_signal()
+    signal:start(
+        "sigusr1",
+        vim.schedule_wrap(function()
+            if enabled and vim.g.colors_name == "matugen" then
+                apply_matugen()
+            end
+        end)
+    )
+end
 
 function M.is_enabled()
     return enabled
