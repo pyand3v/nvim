@@ -12,6 +12,7 @@ Start Neovim from your project root: `cd project && nvim`. `<leader>` is Space.
 | Space gs / Space gb | Git status / blame |
 | Alt h/j/k/l | Move between splits |
 | Space th | Pick a theme for this session (the wallpaper theme is the default) |
+| Space ta | Turn the wallpaper theme off/on, kept across sessions (`:ThemeAuto on\|off`) |
 | Ctrl j/k | Next/previous completion candidate |
 | Enter / Ctrl y | Accept completion |
 | Ctrl n/p | Completion or snippet navigation |
