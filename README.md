@@ -28,7 +28,9 @@ language-specific workflows.
 - `lazy-lock.json`: plugin revisions.
 
 The default theme follows the desktop wallpaper: Noctalia generates `lua/matugen.lua`
-(gitignored), and `lua/config/theme.lua` falls back to `nord` without it. The theme
+(gitignored), and `lua/config/theme.lua` falls back to `nord` without it. `:ThemeAuto` or Space ta turns the
+wallpaper theme off (back to `nord`) and on again; the choice is kept across
+sessions. The theme
 picker changes the theme for the current session only. Every theme is made
 transparent, Telescope and floating windows included. Plugin update checks run in the background; Mason package
 installation is explicit. See [AGENTS.md](AGENTS.md) for repository conventions.
