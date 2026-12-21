@@ -5,13 +5,13 @@ format-on-save, Telescope navigation, Git tools, and C/C++ debugging through Cod
 
 ## Setup
 
-Requires Neovim 0.12+ and mise. Place this checkout at `~/.config/nvim`, then on Ubuntu:
+Requires Neovim 0.12+ and mise. Place this checkout at `~/.config/nvim`, then on Ubuntu or Arch Linux:
 
 ```sh
-./scripts/install.sh --apt
+./scripts/install.sh --packages
 ```
 
-The installer uses mise to install pinned Node, npm, Go, and Rust versions. Omit `--apt` if system prerequisites are already installed. See the
+The installer uses mise to install pinned Node, npm, Go, and Rust versions. Omit `--packages` if system prerequisites are already installed. See the
 [setup guide](docs/setup.md) for requirements, version pinning, updates, and limits
 of reproducibility. See the [runbook](docs/runbook.md) for keymaps, debugging, and
 language-specific workflows.
@@ -22,7 +22,7 @@ language-specific workflows.
 - `lua/config/`: shared editor behavior; `lsp/` contains LSP configuration.
 - `lua/config/tools.lua`: versioned Mason tool manifest.
 - `lua/plugins/{ui,navigation,editing,coding}/`: focused lazy.nvim plugin specs.
-- `scripts/`: Ubuntu provisioning and Mason version verification.
+- `scripts/`: Ubuntu and Arch provisioning and Mason version verification.
 - `docs/`: setup and daily usage.
 - `.github/`: CI, startup checker, and contribution templates.
 - `lazy-lock.json`: plugin revisions.
