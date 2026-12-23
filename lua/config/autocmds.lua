@@ -73,3 +73,20 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHo
     command = "checktime",
     desc = "Check for external file changes",
 })
+
+-- Default to a width of 4 in every file; .editorconfig may override it. Some
+-- filetype plugins (yaml, ruby, zig) pick another width. 'expandtab' is left
+-- alone because Go and Makefiles need real tabs, which then display 4 wide.
+vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("fixed_indent_width", { clear = true }),
+    callback = function(args)
+        local editorconfig = vim.b[args.buf].editorconfig or {}
+        if vim.bo[args.buf].buftype ~= "" or editorconfig.indent_size or editorconfig.tab_width then
+            return
+        end
+        vim.bo[args.buf].tabstop = 4
+        vim.bo[args.buf].softtabstop = 4
+        vim.bo[args.buf].shiftwidth = 4
+    end,
+    desc = "Default to an indent width of 4 in every filetype",
+})
